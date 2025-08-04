@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium VIP Membership</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5649c7;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --accent-dark: #e66797;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --info: #0984e3;
+            --popular1: #ff7675;
+            --popular2: #74b9ff;
+            --popular3: #55efc4;
+            --bestvalue4: #a29bfe;
+            --bestvalue5: #ffeaa7;
+            --bestvalue6: #fab1a0;
+            --premium7: #00cec9;
+            --premium8: #e17055;
+            --premium9: #636e72;
+            --premium10: #6c5ce7;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #dfe6f0 100%);
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 50px;
+            font-size: 2.8rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h1:after {
+            content: "";
+            display: block;
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 20px auto 0;
+            border-radius: 5px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: var(--dark);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: -30px auto 40px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .vip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .vip-tier {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 35px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.3);
+            z-index: 1;
+        }
+        
+        .vip-tier::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .vip-tier::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(253,121,168,0.1) 0%, rgba(253,121,168,0) 70%);
+            z-index: -1;
+        }
+        
+        .vip-tier:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .vip-header {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .vip-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        
+        .vip-header i {
+            margin-right: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .vip-detail {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+        }
+        
+        .vip-detail i {
+            margin-right: 12px;
+            width: 25px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .unlock-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 15px 30px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .unlock-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+        }
+        
+        .unlock-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.5);
+        }
+        
+        .unlock-button:hover::before {
+            opacity: 1;
+        }
+        
+        .price-tag {
+            background: linear-gradient(45deg, var(--accent), var(--accent-dark));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: inline-block;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(253, 121, 168, 0.3);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            padding: 5px 45px;
+            transform: rotate(45deg);
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+            color: white;
+        }
+        
+        .highlight {
+            font-weight: 700;
+            margin-left: auto;
+        }
+        
+        /* Popular Tier Colors */
+        .vip-tier.popular1 .vip-header,
+        .vip-tier.popular1 .vip-header i,
+        .vip-tier.popular1 .vip-detail i,
+        .vip-tier.popular1::before {
+            color: var(--popular1);
+        }
+        
+        .vip-tier.popular2 .vip-header,
+        .vip-tier.popular2 .vip-header i,
+        .vip-tier.popular2 .vip-detail i,
+        .vip-tier.popular2::before {
+            color: var(--popular2);
+        }
+        
+        .vip-tier.popular3 .vip-header,
+        .vip-tier.popular3 .vip-header i,
+        .vip-tier.popular3 .vip-detail i,
+        .vip-tier.popular3::before {
+            color: var(--popular3);
+        }
+        
+        /* Best Value Tier Colors */
+        .vip-tier.bestvalue4 .vip-header,
+        .vip-tier.bestvalue4 .vip-header i,
+        .vip-tier.bestvalue4 .vip-detail i,
+        .vip-tier.bestvalue4::before {
+            color: var(--bestvalue4);
+        }
+        
+        .vip-tier.bestvalue5 .vip-header,
+        .vip-tier.bestvalue5 .vip-header i,
+        .vip-tier.bestvalue5 .vip-detail i,
+        .vip-tier.bestvalue5::before {
+            color: var(--bestvalue5);
+        }
+        
+        .vip-tier.bestvalue6 .vip-header,
+        .vip-tier.bestvalue6 .vip-header i,
+        .vip-tier.bestvalue6 .vip-detail i,
+        .vip-tier.bestvalue6::before {
+            color: var(--bestvalue6);
+        }
+        
+        /* Premium Tier Colors */
+        .vip-tier.premium7 .vip-header,
+        .vip-tier.premium7 .vip-header i,
+        .vip-tier.premium7 .vip-detail i,
+        .vip-tier.premium7::before {
+            color: var(--premium7);
+        }
+        
+        .vip-tier.premium8 .vip-header,
+        .vip-tier.premium8 .vip-header i,
+        .vip-tier.premium8 .vip-detail i,
+        .vip-tier.premium8::before {
+            color: var(--premium8);
+        }
+        
+        .vip-tier.premium9 .vip-header,
+        .vip-tier.premium9 .vip-header i,
+        .vip-tier.premium9 .vip-detail i,
+        .vip-tier.premium9::before {
+            color: var(--premium9);
+        }
+        
+        .vip-tier.premium10 .vip-header,
+        .vip-tier.premium10 .vip-header i,
+        .vip-tier.premium10 .vip-detail i,
+        .vip-tier.premium10::before {
+            color: var(--premium10);
+        }
+        
+        /* Badge Colors */
+        .badge.popular {
+            background: linear-gradient(45deg, #ff7675, #e84393);
+        }
+        
+        .badge.best-value {
+            background: linear-gradient(45deg, #a29bfe, #6c5ce7);
+            color: white;
+        }
+        
+        .badge.premium {
+            background: linear-gradient(45deg, #00cec9, #0984e3);
+        }
+        
+        /* Glow Effects */
+        .vip-tier.popular1:hover {
+            box-shadow: 0 20px 40px rgba(255, 118, 117, 0.3);
+        }
+        
+        .vip-tier.popular2:hover {
+            box-shadow: 0 20px 40px rgba(116, 185, 255, 0.3);
+        }
+        
+        .vip-tier.popular3:hover {
+            box-shadow: 0 20px 40px rgba(85, 239, 196, 0.3);
+        }
+        
+        .vip-tier.bestvalue4:hover {
+            box-shadow: 0 20px 40px rgba(162, 155, 254, 0.3);
+        }
+        
+        .vip-tier.bestvalue5:hover {
+            box-shadow: 0 20px 40px rgba(255, 234, 167, 0.3);
+        }
+        
+        .vip-tier.bestvalue6:hover {
+            box-shadow: 0 20px 40px rgba(250, 177, 160, 0.3);
+        }
+        
+        .vip-tier.premium7:hover {
+            box-shadow: 0 20px 40px rgba(0, 206, 201, 0.3);
+        }
+        
+        .vip-tier.premium8:hover {
+            box-shadow: 0 20px 40px rgba(225, 112, 85, 0.3);
+        }
+        
+        .vip-tier.premium9:hover {
+            box-shadow: 0 20px 40px rgba(99, 110, 114, 0.3);
+        }
+        
+        .vip-tier.premium10:hover {
+            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.3);
+        }
+        
+        /* Button Colors */
+        .vip-tier.popular1 .unlock-button {
+            background: linear-gradient(45deg, var(--popular1), #e84393);
+            box-shadow: 0 5px 15px rgba(255, 118, 117, 0.4);
+        }
+        
+        .vip-tier.popular2 .unlock-button {
+            background: linear-gradient(45deg, var(--popular2), #0984e3);
+            box-shadow: 0 5px 15px rgba(116, 185, 255, 0.4);
+        }
+        
+        .vip-tier.popular3 .unlock-button {
+            background: linear-gradient(45deg, var(--popular3), #00b894);
+            box-shadow: 0 5px 15px rgba(85, 239, 196, 0.4);
+        }
+        
+        .vip-tier.bestvalue4 .unlock-button {
+            background: linear-gradient(45deg, var(--bestvalue4), #6c5ce7);
+            box-shadow: 0 5px 15px rgba(162, 155, 254, 0.4);
+        }
+        
+        .vip-tier.bestvalue5 .unlock-button {
+            background: linear-gradient(45deg, var(--bestvalue5), #fdcb6e);
+            box-shadow: 0 5px 15px rgba(255, 234, 167, 0.4);
+        }
+        
+        .vip-tier.bestvalue6 .unlock-button {
+            background: linear-gradient(45deg, var(--bestvalue6), #e17055);
+            box-shadow: 0 5px 15px rgba(250, 177, 160, 0.4);
+        }
+        
+        .vip-tier.premium7 .unlock-button {
+            background: linear-gradient(45deg, var(--premium7), #0984e3);
+            box-shadow: 0 5px 15px rgba(0, 206, 201, 0.4);
+        }
+        
+        .vip-tier.premium8 .unlock-button {
+            background: linear-gradient(45deg, var(--premium8), #d63031);
+            box-shadow: 0 5px 15px rgba(225, 112, 85, 0.4);
+        }
+        
+        .vip-tier.premium9 .unlock-button {
+            background: linear-gradient(45deg, var(--premium9), #2d3436);
+            box-shadow: 0 5px 15px rgba(99, 110, 114, 0.4);
+        }
+        
+        .vip-tier.premium10 .unlock-button {
+            background: linear-gradient(45deg, var(--premium10), #a29bfe);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        /* Price Tag Colors */
+        .vip-tier.popular1 .price-tag {
+            background: linear-gradient(45deg, var(--popular1), #e84393);
+        }
+        
+        .vip-tier.popular2 .price-tag {
+            background: linear-gradient(45deg, var(--popular2), #0984e3);
+        }
+        
+        .vip-tier.popular3 .price-tag {
+            background: linear-gradient(45deg, var(--popular3), #00b894);
+        }
+        
+        .vip-tier.bestvalue4 .price-tag {
+            background: linear-gradient(45deg, var(--bestvalue4), #6c5ce7);
+        }
+        
+        .vip-tier.bestvalue5 .price-tag {
+            background: linear-gradient(45deg, var(--bestvalue5), #fdcb6e);
+        }
+        
+        .vip-tier.bestvalue6 .price-tag {
+            background: linear-gradient(45deg, var(--bestvalue6), #e17055);
+        }
+        
+        .vip-tier.premium7 .price-tag {
+            background: linear-gradient(45deg, var(--premium7), #0984e3);
+        }
+        
+        .vip-tier.premium8 .price-tag {
+            background: linear-gradient(45deg, var(--premium8), #d63031);
+        }
+        
+        .vip-tier.premium9 .price-tag {
+            background: linear-gradient(45deg, var(--premium9), #2d3436);
+        }
+        
+        .vip-tier.premium10 .price-tag {
+            background: linear-gradient(45deg, var(--premium10), #a29bfe);
+        }
+        
+        /* More VIPs Section */
+        .more-vips {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .more-vips::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, #ff7675, #74b9ff, #55efc4, #a29bfe, #ffeaa7, #fab1a0, #00cec9, #e17055, #636e72, #6c5ce7);
+        }
+        
+        .more-vips h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .more-vips h2:after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 15px auto 0;
+            border-radius: 4px;
+        }
+        
+        .more-vips p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            color: var(--dark);
+        }
+        
+        .vip-labels {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .vip-label {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .vip-label:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .label-1 { background: linear-gradient(45deg, #ff7675, #e84393); }
+        .label-2 { background: linear-gradient(45deg, #74b9ff, #0984e3); }
+        .label-3 { background: linear-gradient(45deg, #55efc4, #00b894); }
+        .label-4 { background: linear-gradient(45deg, #a29bfe, #6c5ce7); }
+        .label-5 { background: linear-gradient(45deg, #ffeaa7, #fdcb6e); }
+        .label-6 { background: linear-gradient(45deg, #fab1a0, #e17055); }
+        .label-7 { background: linear-gradient(45deg, #00cec9, #0984e3); }
+        .label-8 { background: linear-gradient(45deg, #e17055, #d63031); }
+        .label-9 { background: linear-gradient(45deg, #636e72, #2d3436); }
+        .label-10 { background: linear-gradient(45deg, #6c5ce7, #a29bfe); }
+        
+        .more-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+            color: white;
+            padding: 15px 40px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(108, 92, 231, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .more-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.5);
+            background: linear-gradient(45deg, #a29bfe, #6c5ce7);
+        }
+        
+        .more-button i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .more-button:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+            animation: modalFadeIn 0.4s ease-out;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            background: linear-gradient(45deg, #ff7675, #e84393, #74b9ff, #0984e3, #00b894, #55efc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 300% 300%;
+            animation: gradient 4s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .modal p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .modal-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+            color: white;
+            padding: 12px 30px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .modal-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.5);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .vip-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+                margin-bottom: 30px;
+            }
+            
+            .vip-tier {
+                padding: 25px;
+            }
+            
+            .more-vips {
+                padding: 30px 20px;
+            }
+            
+            .more-vips h2 {
+                font-size: 1.8rem;
+            }
+            
+            .more-vips p {
+                font-size: 1rem;
+            }
+            
+            .vip-labels {
+                gap: 10px;
+            }
+            
+            .vip-label {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+            
+            .modal h3 {
+                font-size: 1.5rem;
+            }
+            
+            .modal p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>Premium VIP Membership</h1>
+        <p class="subtitle">Unlock exclusive benefits and maximize your earnings with our tiered VIP system. Higher tiers offer greater rewards and privileges.</p>
+        
+        <div class="vip-grid">
+            <!-- VIP1 - Popular -->
+            <div class="vip-tier popular1">
+                <div class="badge popular">Popular</div>
+                <div class="vip-header"><i class="fas fa-gem"></i> Level 1</div>
+                <div class="vip-detail"><i class="fas fa-tasks"></i> Daily Tasks: <span class="highlight">1</span></div>
+                <div class="vip-detail"><i class="fas fa-coins"></i> Simple Interest: <span class="highlight">200.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-chart-line"></i> Daily Profit: <span class="highlight">200.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-wallet"></i> Total Profit: <span class="highlight">3,000.00 KSH</span></div>
+                <div class="price-tag">200.00 KSH</div>
+                <a href="https://avrixtrade.github.io/choose-your-preferred-payment-options-completepayments-/" class="unlock-button">Unlock Level 1 Now</a>
+            </div>
+            
+            <!-- VIP2 - Popular -->
+            <div class="vip-tier popular2">
+                <div class="badge popular">Popular</div>
+                <div class="vip-header"><i class="fas fa-gem"></i> Level 2</div>
+                <div class="vip-detail"><i class="fas fa-tasks"></i> Daily Tasks: <span class="highlight">1</span></div>
+                <div class="vip-detail"><i class="fas fa-coins"></i> Simple Interest: <span class="highlight">400.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-chart-line"></i> Daily Profit: <span class="highlight">400.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-wallet"></i> Total Profit: <span class="highlight">6,000.00 KSH</span></div>
+                <div class="price-tag">400.00 KSH</div>
+                <a href="https://avrixtrade.github.io/choose-your-preferred-payment-options-completepayments-/" class="unlock-button">Unlock Level 2 Now</a>
+            </div>
+            
+            <!-- VIP3 - Popular -->
+            <div class="vip-tier popular3">
+                <div class="badge popular">Popular</div>
+                <div class="vip-header"><i class="fas fa-gem"></i> Level 3</div>
+                <div class="vip-detail"><i class="fas fa-tasks"></i> Daily Tasks: <span class="highlight">1</span></div>
+                <div class="vip-detail"><i class="fas fa-coins"></i> Simple Interest: <span class="highlight">600.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-chart-line"></i> Daily Profit: <span class="highlight">600.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-wallet"></i> Total Profit: <span class="highlight">9,000.00 KSH</span></div>
+                <div class="price-tag">600.00 KSH</div>
+                <a href="https://avrixtrade.github.io/choose-your-preferred-payment-options-completepayments-/" class="unlock-button">Unlock Level 3 Now</a>
+            </div>
+            
+            <!-- VIP4 - Best Value -->
+            <div class="vip-tier bestvalue4">
+                <div class="badge best-value">Best Value</div>
+                <div class="vip-header"><i class="fas fa-gem"></i> Level 4</div>
+                <div class="vip-detail"><i class="fas fa-tasks"></i> Daily Tasks: <span class="highlight">1</span></div>
+                <div class="vip-detail"><i class="fas fa-coins"></i> Simple Interest: <span class="highlight">800.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-chart-line"></i> Daily Profit: <span class="highlight">800.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-wallet"></i> Total Profit: <span class="highlight">12,000.00 KSH</span></div>
+                <div class="price-tag">800.00 KSH</div>
+                <a href="https://avrixtrade.github.io/choose-your-preferred-payment-options-completepayments-/" class="unlock-button">Unlock Level 4 Now</a>
+            </div>
+            
+            <!-- VIP5 - Best Value -->
+            <div class="vip-tier bestvalue5">
+                <div class="badge best-value">Best Value</div>
+                <div class="vip-header"><i class="fas fa-gem"></i> Level 5</div>
+                <div class="vip-detail"><i class="fas fa-tasks"></i> Daily Tasks: <span class="highlight">1</span></div>
+                <div class="vip-detail"><i class="fas fa-coins"></i> Simple Interest: <span class="highlight">1,000.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-chart-line"></i> Daily Profit: <span class="highlight">1,000.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-wallet"></i> Total Profit: <span class="highlight">15,000.00 KSH</span></div>
+                <div class="price-tag">1,000.00 KSH</div>
+                <a href="https://avrixtrade.github.io/choose-your-preferred-payment-options-completepayments-/" class="unlock-button">Unlock Level 5 Now</a>
+            </div>
+            
+            <!-- VIP6 - Best Value -->
+            <div class="vip-tier bestvalue6">
+                <div class="badge best-value">Best Value</div>
+                <div class="vip-header"><i class="fas fa-gem"></i> Level 6</div>
+                <div class="vip-detail"><i class="fas fa-tasks"></i> Daily Tasks: <span class="highlight">1</span></div>
+                <div class="vip-detail"><i class="fas fa-coins"></i> Simple Interest: <span class="highlight">1,200.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-chart-line"></i> Daily Profit: <span class="highlight">1,200.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-wallet"></i> Total Profit: <span class="highlight">18,000.00 KSH</span></div>
+                <div class="price-tag">1,200.00 KSH</div>
+                <a href="https://avrixtrade.github.io/choose-your-preferred-payment-options-completepayments-/" class="unlock-button">Unlock Level 6 Now</a>
+            </div>
+            
+            <!-- VIP7 - Premium -->
+            <div class="vip-tier premium7">
+                <div class="badge premium">Premium</div>
+                <div class="vip-header"><i class="fas fa-gem"></i> Level 7</div>
+                <div class="vip-detail"><i class="fas fa-tasks"></i> Daily Tasks: <span class="highlight">1</span></div>
+                <div class="vip-detail"><i class="fas fa-coins"></i> Simple Interest: <span class="highlight">1,400.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-chart-line"></i> Daily Profit: <span class="highlight">1,400.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-wallet"></i> Total Profit: <span class="highlight">21,000.00 KSH</span></div>
+                <div class="price-tag">1,400.00 KSH</div>
+                <a href="https://avrixtrade.github.io/choose-your-preferred-payment-options-completepayments-/" class="unlock-button">Unlock Level 7 Now</a>
+            </div>
+            
+            <!-- VIP8 - Premium -->
+            <div class="vip-tier premium8">
+                <div class="badge premium">Premium</div>
+                <div class="vip-header"><i class="fas fa-gem"></i> Level 8</div>
+                <div class="vip-detail"><i class="fas fa-tasks"></i> Daily Tasks: <span class="highlight">1</span></div>
+                <div class="vip-detail"><i class="fas fa-coins"></i> Simple Interest: <span class="highlight">1,600.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-chart-line"></i> Daily Profit: <span class="highlight">1,600.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-wallet"></i> Total Profit: <span class="highlight">24,000.00 KSH</span></div>
+                <div class="price-tag">1,600.00 KSH</div>
+                <a href="https://avrixtrade.github.io/choose-your-preferred-payment-options-completepayments-/" class="unlock-button">Unlock Level 8 Now</a>
+            </div>
+            
+            <!-- VIP9 - Premium -->
+            <div class="vip-tier premium9">
+                <div class="badge premium">Premium</div>
+                <div class="vip-header"><i class="fas fa-gem"></i> Level 9</div>
+                <div class="vip-detail"><i class="fas fa-tasks"></i> Daily Tasks: <span class="highlight">1</span></div>
+                <div class="vip-detail"><i class="fas fa-coins"></i> Simple Interest: <span class="highlight">1,800.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-chart-line"></i> Daily Profit: <span class="highlight">1,800.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-wallet"></i> Total Profit: <span class="highlight">27,000.00 KSH</span></div>
+                <div class="price-tag">1,800.00 KSH</div>
+                <a href="https://avrixtrade.github.io/choose-your-preferred-payment-options-completepayments-/" class="unlock-button">Unlock Level 9 Now</a>
+            </div>
+            
+            <!-- VIP10 - Premium -->
+            <div class="vip-tier premium10">
+                <div class="badge premium">Premium</div>
+                <div class="vip-header"><i class="fas fa-gem"></i> Level 10</div>
+                <div class="vip-detail"><i class="fas fa-tasks"></i> Daily Tasks: <span class="highlight">1</span></div>
+                <div class="vip-detail"><i class="fas fa-coins"></i> Simple Interest: <span class="highlight">2,000.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-chart-line"></i> Daily Profit: <span class="highlight">2,000.00 KSH</span></div>
+                <div class="vip-detail"><i class="fas fa-wallet"></i> Total Profit: <span class="highlight">30,000.00 KSH</span></div>
+                <div class="price-tag">2,000.00 KSH</div>
+                <a href="https://avrixtrade.github.io/choose-your-preferred-payment-options-completepayments-/" class="unlock-button">Unlock Level 10 Now</a>
+            </div>
+        </div>
+        
+        <!-- More VIPs Section -->
+        <div class="more-vips">
+            <h2>More VIP Levels Await You!</h2>
+            <p>Upgrade to higher VIP tiers for even greater rewards and exclusive benefits. Our VIP program is constantly evolving with new levels and features.</p>
+            
+            <div class="vip-labels">
+                <div class="vip-label label-1">Level 11 - 2,500 KSH Daily</div>
+                <div class="vip-label label-2">Level 12 - 3,000 KSH Daily</div>
+                <div class="vip-label label-3">Level 13 - 3,500 KSH Daily</div>
+                <div class="vip-label label-4">Level 14 - 4,000 KSH Daily</div>
+                <div class="vip-label label-5">Level 15 - 5,000 KSH Daily</div>
+                <div class="vip-label label-6">Level 16 - 6,000 KSH Daily</div>
+                <div class="vip-label label-7">Level 17 - 7,000 KSH Daily</div>
+                <div class="vip-label label-8">Level 18 - 8,000 KSH Daily</div>
+                <div class="vip-label label-9">Level 19 - 9,000 KSH Daily</div>
+                <div class="vip-label label-10">Level 20 - 10,000 KSH Daily</div>
+            </div>
+            
+            <button id="discoverMoreBtn" class="more-button">
+                Discover More VIP Levels <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Modal -->
+    <div id="levelModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Complete Level 1 First!</h3>
+            <p>To access higher VIP levels, you need to complete Level 1 first. Upgrade now to start your VIP journey and unlock greater rewards!</p>
+            <a href="https://avrixtrade.github.io/choose-your-preferred-payment-options-completepayments-/" class="modal-button">Upgrade to Level 1</a>
+        </div>
+    </div>
+    
+    <script>
+        // Modal functionality
+        const modal = document.getElementById("levelModal");
+        const btn = document.getElementById("discoverMoreBtn");
+        const span = document.getElementsByClassName("close-modal")[0];
+        
+        btn.onclick = function() {
+            modal.style.display = "flex";
+        }
+        
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+        
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
